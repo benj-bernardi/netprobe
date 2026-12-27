@@ -1,14 +1,22 @@
-import ipaddress
+import socket
 
-def pyscan():
-    while True: 
-        print("---- Pyscan ----")
-        ipaddr = input("IP: ")
+def pyscan(): 
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        except ValueError:
+            print("Socket ERROR, try again.")
 
         try:
-            ip = ipaddress.ip_address(ipaddr)
-            print(f"Valid IP: {ip}")
+            print("---- Pyscan ----")
+            hostname = input("Host: ")
+        
+        
+            host_ip = socket.gethostbyname(hostname)
+            port = input("Port: ")
+            print("Connecting..")
+
+            s.connect((host_ip, port))
         except ValueError:
-            print("Invalid IP, try again.")
+            print("Invalid Host, try again.")
 
 pyscan()
